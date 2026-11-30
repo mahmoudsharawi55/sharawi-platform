@@ -72,7 +72,7 @@ label{font-size:13px;font-weight:600;display:grid;gap:4px}
 <header><h1>منصة الشعراوي الأزهرية</h1><p>إدارة الطلاب والاشتراكات</p></header>
 <main>
 <div class="tabs">
-<button class="tab on" id="t-new" type="button">الطلاب الجدد (المشتركون الجدد)</button>
+<button class="tab on" id="t-new" type="button">الطلاب الجدد (غير المشتركين)</button>
 <button class="tab" id="t-act" type="button">المشتركون فعليًا</button>
 <button class="tab" id="t-tch" type="button">المعلمون</button>
 </div>
@@ -185,7 +185,7 @@ function render(){
  if(tab==='tch'){$('hint').innerHTML='';renderT(q);return}
  const toks=qToks(q);
  const nNew=db.filter(s=>s.status==='new').length,nAct=db.filter(s=>s.status==='active').length;
- $('t-tch').textContent=`المعلمون (${tch.length})`;$('t-new').textContent=`الطلاب الجدد / المشتركون الجدد (${nNew})`;$('t-act').textContent=`المشتركون فعليًا (${nAct})`;
+ $('t-tch').textContent=`المعلمون (${tch.length})`;$('t-new').textContent=`الطلاب الجدد / غير المشتركين (${nNew})`;$('t-act').textContent=`المشتركون فعليًا (${nAct})`;
  const fa=!!$('fs').value,rows=db.filter(s=>s.status===tab&&fMatch(s)&&(!q||sMatch(s,toks,q)));
  const full=rows.filter(s=>s.pay.every(Boolean)).length;
  $('stats').className='stats'+((q||fa)?' compact':'');
