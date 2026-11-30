@@ -72,7 +72,7 @@ label{font-size:13px;font-weight:600;display:grid;gap:4px}
 <header><h1>منصة الشعراوي الأزهرية</h1><p>إدارة الطلاب والاشتراكات</p></header>
 <main>
 <div class="tabs">
-<button class="tab on" id="t-new" type="button">الطلاب الجدد (غير المشتركين)</button>
+<button class="tab on" id="t-new" type="button">غير المشتركين</button>
 <button class="tab" id="t-act" type="button">المشتركون فعليًا</button>
 <button class="tab" id="t-tch" type="button">المعلمون</button>
 </div>
@@ -116,7 +116,7 @@ label{font-size:13px;font-weight:600;display:grid;gap:4px}
 <label id="payLbl">حالة السداد
 <div class="chk" id="payChk"></div></label>
 <label>القائمة
-<select id="status"><option value="new">طالب جديد (مشترك جديد)</option><option value="active">مشترك فعليًا</option></select></label>
+<select id="status"><option value="new">غير المشتركين</option><option value="active">مشترك فعليًا</option></select></label>
 <div class="acts"><button class="btn" id="save" type="submit" value="ok">حفظ</button><button class="btn alt" id="cancel" type="button">إلغاء</button></div>
 </form>
 </dialog>
@@ -185,13 +185,13 @@ function render(){
  if(tab==='tch'){$('hint').innerHTML='';renderT(q);return}
  const toks=qToks(q);
  const nNew=db.filter(s=>s.status==='new').length,nAct=db.filter(s=>s.status==='active').length;
- $('t-tch').textContent=`المعلمون (${tch.length})`;$('t-new').textContent=`الطلاب الجدد / غير المشتركين (${nNew})`;$('t-act').textContent=`المشتركون فعليًا (${nAct})`;
+ $('t-tch').textContent=`المعلمون (${tch.length})`;$('t-new').textContent=`غير المشتركين (${nNew})`;$('t-act').textContent=`المشتركون فعليًا (${nAct})`;
  const fa=!!$('fs').value,rows=db.filter(s=>s.status===tab&&fMatch(s)&&(!q||sMatch(s,toks,q)));
  const full=rows.filter(s=>s.pay.every(Boolean)).length;
  $('stats').className='stats'+((q||fa)?' compact':'');
  $('stats').innerHTML=`<div class="stat">العدد <b>${rows.length}</b></div><div class="stat">سدّد كل الشهور <b>${full}</b></div><div class="stat">عليهم متبقي <b>${rows.length-full}</b></div><div class="stat">إجمالي المدفوع <b id="tot">${rows.reduce((a,s)=>a+(s.pa||[]).reduce((x,v)=>x+(+v||0),0),0)}</b></div>`;
  const other=(q||fa)?db.filter(s=>s.status!==tab&&fMatch(s)&&(!q||sMatch(s,toks,q))).length:0;
- $('hint').innerHTML=other?`<button class="hint" type="button" data-tab="${tab==='new'?'active':'new'}">فيه كمان ${other} نتيجة في «${tab==='new'?'المشتركون فعليًا':'الطلاب الجدد'}» - اضغط</button>`:'';
+ $('hint').innerHTML=other?`<button class="hint" type="button" data-tab="${tab==='new'?'active':'new'}">فيه كمان ${other} نتيجة في «${tab==='new'?'المشتركون فعليًا':'غير المشتركين'}» - اضغط</button>`:'';
  $('list').innerHTML=rows.length?rows.map(s=>{
   const open=openIds.has(s.id),paid=s.pay.filter(Boolean).length;
   return `<div class="card${open?' open':''}">
